@@ -1,0 +1,63 @@
+Gardien RGPD Local {version} : édition hors ligne (portable)
+=============================================================
+
+English below.
+
+La présence de ce fichier active le mode portable, pour une clé USB ou
+un poste sans Internet :
+  - le modèle d’IA est lu dans le dossier « models », à côté de
+    GardienRGPD.exe ; un modèle téléchargé ou importé y est rangé
+    aussi ;
+  - l’application range ses données (documents, réglages, registre)
+    dans le dossier « donnees », à côté de GardienRGPD.exe.
+
+Les documents sont chiffrés avec la session Windows de la personne qui
+les a enregistrés : sur un autre ordinateur ou sous un autre compte, ils
+ne peuvent pas être rouverts.
+
+Sur une clé NTFS, le dossier « donnees » est réservé au compte Windows
+qui l’a créé. Un autre compte voit ce message au démarrage : « Le
+dossier des données de Gardien RGPD (« donnees », à côté de
+l’application) appartient à un autre compte Windows. Ouvrez la session
+Windows qui l’a créé, ou copiez l’application sans ce dossier pour
+repartir de zéro. » Pour repartir de zéro, copiez l’application sans
+le dossier « donnees » : le dossier « models » vient avec la copie,
+sans second téléchargement.
+Sur une clé FAT ou exFAT, le dossier n’a pas de droits d’accès :
+d’autres personnes peuvent l’ouvrir (Réglages, Confidentialité le
+signale).
+
+Supprimez ce fichier pour revenir au mode normal : les données vont
+alors dans %LOCALAPPDATA%\GardienRGPD (le dossier « donnees » n’est
+plus lu), et le modèle du dossier « models » reste utilisé, sans
+nouveau téléchargement.
+
+
+GDPR Guardian Local {version}: offline (portable) edition
+
+This file turns portable mode on, for a USB key or a computer without
+Internet access:
+  - the AI model is read from the "models" folder next to
+    GardienRGPD.exe; a downloaded or imported model is stored there
+    too;
+  - the application stores its data (documents, settings, register) in
+    the "donnees" folder next to GardienRGPD.exe.
+
+Documents are encrypted with the Windows session of the person who
+saved them: on another computer or under another account they cannot be
+reopened.
+
+On an NTFS key, the "donnees" folder is reserved to the Windows account
+that created it. Another account sees this message at start: "Gardien
+RGPD's data folder ("donnees", next to the application) belongs to
+another Windows account. Sign in to the Windows session that created
+it, or copy the application without that folder to start afresh." To
+start afresh, copy the application without the "donnees" folder: the
+"models" folder comes along with the copy, with no second download.
+On a FAT or exFAT key, the folder has no access rights: other people
+can open it (Settings, Privacy says so).
+
+Delete this file to go back to normal mode: the data then goes to
+%LOCALAPPDATA%\GardienRGPD (the "donnees" folder is no longer read),
+and the model in the "models" folder is still used, with no new
+download.

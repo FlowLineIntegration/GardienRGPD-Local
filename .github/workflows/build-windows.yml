@@ -1,0 +1,138 @@
+# Construction Windows : moteur local (fork llama.cpp d'OVHai, CPU), interface, PyInstaller, test de fumée, zip.
+# Windows build: local engine (OVHai's llama.cpp fork, CPU), UI, PyInstaller, smoke test, zip.
+# Sur une étiquette v*, une version brouillon est créée avec le zip (sans le modèle : 6 Go, téléchargé par l'app).
+# On a v* tag, a draft release is created with the zip (without the model: 6 GB, downloaded by the app).
+name: build-windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Mêmes épingles que tools/build_llama.ps1 et src/gardien/config.py / same pins as the build script and config.
+  LLAMA_FORK_SHA: 55c22dca0c987f247c21b427c3b3a09e1a28187f
+  LLVM_MINGW_TAG: "20261117"
+  PYTHONUTF8: "1"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Étiquette v* : elle doit valoir v<__version__> et le CHANGELOG avoir sa section, avant de construire.
+      # v* tag: it must equal v<__version__> and the changelog must have its section, before building.
+      - name: Étiquette, version et CHANGELOG / tag, version and changelog
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: python tools/build_helpers.py check-tag "$env:GITHUB_REF_NAME"
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # Moteur local : llvm-mingw (clang) + CMake + Ninja, sans rien installer, comme sur un poste de développement.
+      # Local engine: llvm-mingw (clang) + CMake + Ninja, installing nothing, exactly as on a developer machine.
+      - name: Cache du moteur local / local engine cache
+        id: llama-cache
+        uses: actions/cache@v4
+        with:
+          path: runtime/llama
+          key: llama-${{ env.LLAMA_FORK_SHA }}-${{ env.LLVM_MINGW_TAG }}-${{ hashFiles('tools/build_llama.ps1') }}
+
+      - name: Compiler le fork llama.cpp d'OVHai (CPU, toutes variantes) / build OVHai's llama.cpp fork
+        if: steps.llama-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: ./tools/build_llama.ps1 -ForkSha $env:LLAMA_FORK_SHA -LlvmMingwTag $env:LLVM_MINGW_TAG -Jobs 4
+
+      - name: Vérifier le moteur local / check the local engine
+        shell: pwsh
+        run: |
+          Get-Content runtime/llama/BUILD.json
+          ./runtime/llama/llama-server.exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Dépendances Python / Python dependencies
+        run: uv sync --frozen
+
+      - name: Interface / UI
+        working-directory: frontend
+        shell: pwsh
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # PyInstaller, licences, LISEZMOI, test de fumée (MCP, llama-server, selftest), zip et .sha256. Chemins du
+      # poste : seul le dépôt est cherché ici, le profil partagé runneradmin étant cité par des roues de l'amont.
+      # Build-machine paths: only the repository is searched here; upstream wheels quote the shared runneradmin profile.
+      - name: Construire, tester, archiver / build, smoke-test, zip
+        shell: pwsh
+        run: ./tools/build.ps1 -SkipUI
+
+      - name: Publier l'artefact / upload the artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GardienRGPD-windows-x64
+          path: |
+            dist/GardienRGPD-*-windows-x64.zip
+            dist/GardienRGPD-*-windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: GardienRGPD-windows-x64
+          path: dist
+
+      # Brouillon : un humain relit les notes et publie. Draft: a human reviews the notes and publishes.
+      - name: Version brouillon / draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > notes.md <<'EOF'
+          **FR.** Décompressez le zip dans un dossier sans crochets [ ], puis ouvrez `GardienRGPD.exe`. Le modèle Olala
+          mini (6 Go) se télécharge une fois depuis l'application ; il n'est pas dans ce zip. Vérifiez l'empreinte avec
+          `Get-FileHash` et le fichier `.sha256`. Exécutable non signé : Windows peut afficher un avertissement
+          SmartScreen. Outil expérimental : une première barrière, pas une certification. Le texte produit est
+          pseudonymisé : traitez-le comme des données personnelles. Si vous connectez Claude, les documents que vous
+          lui confiez partent chez Anthropic dans leur version protégée.
+
+          **EN.** Unzip into a folder without square brackets [ ], then open `GardienRGPD.exe`. The Olala mini model
+          (6 GB) is downloaded once from the application; it is not in this zip. Check the digest with `Get-FileHash`
+          and the `.sha256` file. Unsigned executable: Windows may show a SmartScreen warning. Experimental tool: a
+          first barrier, not a certification. The output is pseudonymised: treat it as personal data. If you connect
+          Claude, the documents you give it go to Anthropic in their protected version.
+          EOF
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --title "Gardien RGPD Local $GITHUB_REF_NAME" \
+            --notes-file notes.md

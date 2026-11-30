@@ -1,0 +1,98 @@
+# Tests rapides : pytest (sans le modèle), ruff, documentation générée à jour ; interface : typage, tests et
+# typographie française (interface et messages du backend).
+# Fast checks: pytest (without the model), ruff, generated documentation up to date; UI: type check, tests and French
+# typography (UI and backend messages).
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  python:
+    # Windows : DPAPI, Job Objects, roue native gdprguardian-core win_amd64. Windows: DPAPI, job objects, native wheel.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Dépendances / dependencies
+        run: uv sync --frozen
+
+      - name: ruff
+        run: uv run --frozen ruff check .
+
+      # Paquets de l'interface avant pytest : tests/test_infra_build.py vérifie que gen_third_party.py
+      # --collect-licenses trouve le texte de licence de chaque paquet livré, lu dans frontend/node_modules.
+      # UI packages before pytest: tests/test_infra_build.py checks that gen_third_party.py --collect-licenses finds the
+      # licence text of every shipped package, read from frontend/node_modules.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Paquets de l'interface / UI packages
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      # Les tests marqués « llm » demandent le modèle (6 Go) et llama-server : hors CI.
+      # Tests marked "llm" need the model (6 GB) and llama-server: not in CI.
+      - name: pytest
+        run: uv run --frozen pytest -m "not llm"
+
+      # Une commande par étape : pwsh ne renvoie que le code de la dernière. One command per step: pwsh only returns
+      # the last exit code.
+      - name: Taxonomie de docs/GOUVERNANCE.md à jour / taxonomy table up to date
+        run: uv run --frozen python tools/gen_taxonomy_table.py --check
+
+      - name: THIRD_PARTY.md à jour / THIRD_PARTY.md up to date
+        run: uv run --frozen python tools/gen_third_party.py --check
+
+  frontend:
+    # Dépôt entier (checkout complet) : check:typo:backend lit ../src/gardien, ../packaging et ../tools depuis
+    # frontend/. The whole repository is checked out: check:typo:backend reads ../src/gardien, ../packaging and ../tools
+    # from frontend/.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      # node --test lit les tests TypeScript tels quels (types retirés par Node 22.18 ou plus récent ; "22" donne la
+      # dernière 22.x). node --test reads the TypeScript tests as they are (type stripping, Node 22.18 or later).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      # Typographie française : l'interface (src/), puis les messages du backend Python.
+      # French typography: the UI (src/), then the Python backend messages.
+      - run: npm run check:typo
+      - run: npm run check:typo:backend

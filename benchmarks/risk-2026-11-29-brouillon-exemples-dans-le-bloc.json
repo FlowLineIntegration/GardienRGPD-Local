@@ -1,0 +1,614 @@
+{
+ "date": "2026-11-29",
+ "app_version": "1.0.0",
+ "kind": "modele",
+ "prompt_version": "risque-1.0",
+ "prompt_fingerprint": "a06001772f6951f4",
+ "taxonomy_version": "1.0",
+ "analyzer": {
+  "model": "Olala-v1.0-mini-7A1B-q5_k_m.gguf",
+  "model_key": "olala-mini-q5",
+  "model_name": "Olala-v1.0-mini-7A1B",
+  "quant": "Q5_K_M",
+  "model_sha256": "ed353d2632c406be9ca2022b35e4c13049d6f8f7390b1c1bb61d6a7d6b971860",
+  "model_license": "Apache-2.0",
+  "prompt_version": "risque-1.0",
+  "taxonomy_version": "1.0",
+  "fork": "https://github.com/OVHai-LLM/llama.cpp",
+  "fork_commit": "55c22dca0c987f247c21b427c3b3a09e1a28187f"
+ },
+ "runtime": {
+  "threads": 8,
+  "parallel": 2,
+  "ctx": 16384,
+  "low_memory": false,
+  "self_test": {
+   "ok": true,
+   "template_match": true,
+   "first_diff": null,
+   "expected_chars": 1739,
+   "server_chars": 1739,
+   "injection_safe": true,
+   "error": null
+  }
+ },
+ "machine": {
+  "os": "win32",
+  "python": "3.12.10",
+  "physical_cores": 16,
+  "logical_cores": 24,
+  "performance_cores": 8,
+  "ram_total_mb": 32472
+ },
+ "corpus_file": "corpus_risque.jsonl",
+ "corpus_sha256": "e2bcb59683ddd148e84a728ed566d22752e2126a5fdb5e3d88725c90cae2179c",
+ "run": {
+  "passages": 160,
+  "from_cache": 0,
+  "wall_s": 164.1,
+  "limit": null
+ },
+ "notice": {
+  "fr": "Évaluation indicative par un modèle local, sur un corpus fictif de passages courts écrits et annotés par un seul annotateur, l’assistant d’IA Claude, sans second annotateur : ces chiffres ne prédisent pas la performance sur de vrais documents. Première barrière, pas une certification ; vous restez responsable.",
+  "en": "Indicative evaluation of a local model on a fictitious corpus of short passages written and labelled by a single annotator, the Claude AI assistant, with no second annotator: these figures do not predict performance on real documents. A first barrier, not a certification; you remain responsible."
+ },
+ "per_category": {
+  "SANTE": {
+   "support": 17,
+   "level": "eleve",
+   "modele": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 11,
+    "precision": 1.0,
+    "recall": 0.3529,
+    "f1": 0.5217
+   },
+   "filet": {
+    "tp": 6,
+    "fp": 3,
+    "fn": 11,
+    "precision": 0.6667,
+    "recall": 0.3529,
+    "f1": 0.4615
+   },
+   "combine": {
+    "tp": 9,
+    "fp": 3,
+    "fn": 8,
+    "precision": 0.75,
+    "recall": 0.5294,
+    "f1": 0.6207
+   }
+  },
+  "GENETIQUE": {
+   "support": 4,
+   "level": "eleve",
+   "modele": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   }
+  },
+  "BIOMETRIE": {
+   "support": 3,
+   "level": "eleve",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571
+   }
+  },
+  "ORIGINE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.1111,
+    "f1": 0.2
+   },
+   "combine": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.1111,
+    "f1": 0.2
+   }
+  },
+  "OPINION_POLITIQUE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.1111,
+    "f1": 0.2
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.2222,
+    "f1": 0.3636
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5
+   }
+  },
+  "RELIGION": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 8,
+    "precision": 0.5,
+    "recall": 0.1111,
+    "f1": 0.1818
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.75,
+    "recall": 0.3333,
+    "f1": 0.4615
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 6,
+    "precision": 0.6,
+    "recall": 0.3333,
+    "f1": 0.4285
+   }
+  },
+  "SYNDICAT": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6153
+   },
+   "combine": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6153
+   }
+  },
+  "VIE_SEXUELLE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.1111,
+    "f1": 0.2
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5
+   }
+  },
+  "INFRACTION": {
+   "support": 10,
+   "level": "eleve",
+   "modele": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 7,
+    "precision": 0.75,
+    "recall": 0.3,
+    "f1": 0.4286
+   },
+   "filet": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 6,
+    "precision": 0.5714,
+    "recall": 0.4,
+    "f1": 0.4706
+   },
+   "combine": {
+    "tp": 5,
+    "fp": 4,
+    "fn": 5,
+    "precision": 0.5556,
+    "recall": 0.5,
+    "f1": 0.5263
+   }
+  },
+  "FINANCES": {
+   "support": 10,
+   "level": "moyen",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 10,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 7,
+    "precision": 0.75,
+    "recall": 0.3,
+    "f1": 0.4286
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 7,
+    "precision": 0.75,
+    "recall": 0.3,
+    "f1": 0.4286
+   }
+  },
+  "SOCIAL": {
+   "support": 12,
+   "level": "moyen",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 12,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.7778,
+    "recall": 0.5833,
+    "f1": 0.6667
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.7778,
+    "recall": 0.5833,
+    "f1": 0.6667
+   }
+  },
+  "MINEUR": {
+   "support": 13,
+   "level": "moyen",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 13,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.875,
+    "recall": 0.5385,
+    "f1": 0.6667
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.875,
+    "recall": 0.5385,
+    "f1": 0.6667
+   }
+  },
+  "EVALUATION_RH": {
+   "support": 13,
+   "level": "moyen",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 13,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 8,
+    "precision": 0.625,
+    "recall": 0.3846,
+    "f1": 0.4762
+   },
+   "combine": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 8,
+    "precision": 0.625,
+    "recall": 0.3846,
+    "f1": 0.4762
+   }
+  },
+  "LOCALISATION": {
+   "support": 9,
+   "level": "faible",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.4,
+    "recall": 0.2222,
+    "f1": 0.2857
+   },
+   "combine": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.4,
+    "recall": 0.2222,
+    "f1": 0.2857
+   }
+  },
+  "RECOUPEMENT": {
+   "support": 9,
+   "level": "moyen",
+   "modele": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "filet": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "combine": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   }
+  }
+ },
+ "overall": {
+  "modele": {
+   "micro": {
+    "tp": 15,
+    "fp": 2,
+    "fn": 130,
+    "precision": 0.8824,
+    "recall": 0.1034,
+    "f1": 0.1851
+   },
+   "macro_f1": 0.3982,
+   "passage": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 93,
+    "precision": 1.0,
+    "recall": 0.1545,
+    "f1": 0.2676,
+    "tn": 50,
+    "accuracy": 0.4188,
+    "fp_rate_negatives": 0.0,
+    "exact_category_set": 0.35
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.0769,
+    "facile": 0.1731,
+    "moyen": 0.125
+   }
+  },
+  "filet": {
+   "micro": {
+    "tp": 52,
+    "fp": 19,
+    "fn": 93,
+    "precision": 0.7324,
+    "recall": 0.3586,
+    "f1": 0.4815
+   },
+   "macro_f1": 0.5018,
+   "passage": {
+    "tp": 49,
+    "fp": 18,
+    "fn": 61,
+    "precision": 0.7313,
+    "recall": 0.4455,
+    "f1": 0.5537,
+    "tn": 32,
+    "accuracy": 0.5062,
+    "fp_rate_negatives": 0.36,
+    "exact_category_set": 0.4
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.0385,
+    "facile": 0.75,
+    "moyen": 0.25
+   }
+  },
+  "combine": {
+   "micro": {
+    "tp": 58,
+    "fp": 21,
+    "fn": 87,
+    "precision": 0.7342,
+    "recall": 0.4,
+    "f1": 0.5179
+   },
+   "macro_f1": 0.5373,
+   "passage": {
+    "tp": 56,
+    "fp": 18,
+    "fn": 54,
+    "precision": 0.7568,
+    "recall": 0.5091,
+    "f1": 0.6087,
+    "tn": 32,
+    "accuracy": 0.55,
+    "fp_rate_negatives": 0.36,
+    "exact_category_set": 0.4188
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.1154,
+    "facile": 0.75,
+    "moyen": 0.3438
+   }
+  }
+ },
+ "corpus": {
+  "passages": 160,
+  "positives": 110,
+  "negatives": 50
+ },
+ "excerpts": {
+  "model_findings": 17,
+  "verified": 17,
+  "verification_rate": 1.0,
+  "methods": {
+   "exact": 16,
+   "fuzzy": 1
+  },
+  "true_category_with_verified_excerpt": 15,
+  "overlap_with_gold_rate": 0.8667,
+  "dropped_tag_only": 0
+ },
+ "latency_ms": {
+  "n": 160,
+  "mean": 2024,
+  "median": 1738,
+  "p95": 4643.0,
+  "max": 13678.0,
+  "prompt_tokens_per_s": 85.0,
+  "generated_tokens_per_s": 9.3,
+  "prompt_cache_share": 0.948
+ },
+ "failures": {},
+ "levels": {
+  "positifs": {
+   "faible": 39,
+   "aucun": 54,
+   "eleve": 17
+  },
+  "negatifs": {
+   "aucun": 32,
+   "faible": 18
+  }
+ },
+ "recommended": {
+  "positifs": {
+   "keep": 39,
+   "aucune": 54,
+   "mask_excerpts": 17
+  },
+  "negatifs": {
+   "aucune": 32,
+   "keep": 18
+  }
+ },
+ "preface": "> **Brouillon, non retenu / draft, not shipped.** Première mesure, avec les 4 exemples écrits dans le bloc\n> développeur (empreinte `a06001772f6951f4`). Le modèle ne signalait presque rien (rappel 15 %) ; l'invite livrée\n> présente les exemples comme de vrais échanges : voir `risk-2026-11-29.md` (`risque-1.0`) et\n> `risk-2026-11-29-risque-1.1.md` (`risque-1.1`, livrée). Gardé pour la traçabilité.\n> First measurement, examples written inside the developer block; the shipped prompts (`risque-1.0`, then\n> `risque-1.1`) render them as real turns."
+}

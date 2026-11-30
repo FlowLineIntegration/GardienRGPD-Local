@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gardien-rgpd-local"
+version = "1.0.0"
+description = "Gardien RGPD Local : masquer les identifiants (pseudonymisation) et évaluer le risque RGPD de vos documents sur votre ordinateur, sans connexion vers l’extérieur hormis le téléchargement unique du modèle ; avec Claude, la version protégée part chez Anthropic / GDPR Guardian Local: mask identifiers (pseudonymisation) and assess the GDPR risk of your documents on your computer, with no outbound connection except the one-time model download; with Claude, the protected version goes to Anthropic"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Flow Line Intégration" }]
+keywords = ["gdpr", "rgpd", "pseudonymization", "local-llm", "olala", "mcp", "privacy"]
+dependencies = [
+    # Moteur déterministe du premier niveau (MIT), roues de l'archive officielle tant qu'il n'est pas sur PyPI.
+    # First-level deterministic engine (MIT), wheels from the official archive until it is on PyPI.
+    "gdprguardian[office,phone]==1.0.2",
+    "gdprguardian-core==1.0.2; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.18",
+    "httpx>=0.27",
+    "mcp>=2.3,<3",
+    "pywebview==6.2.1; sys_platform == 'win32'",
+    "psutil>=6.0",
+    "certifi>=2024.8",
+    # Export dans le format du document : XML sûr (lxml) et Word en texte seul (python-docx), déjà livrés par
+    # gdprguardian[office], désormais utilisés directement. Same-format export: safe XML and text-only Word, already
+    # shipped by gdprguardian[office], now used directly.
+    "lxml>=6.2,<7",
+    "python-docx>=1.2,<2",
+]
+
+[project.scripts]
+gardien = "gardien.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "pyinstaller>=6.10",
+    "pillow>=11.0",
+]
+
+[tool.uv.sources]
+gdprguardian = { path = "vendor/wheels/gdprguardian-1.0.2-py3-none-any.whl" }
+gdprguardian-core = { path = "vendor/wheels/gdprguardian_core-1.0.2-cp311-abi3-win_amd64.whl" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gardien"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "llm: nécessite le modèle Olala et llama-server / requires the Olala model and llama-server",
+    "slow: tests lents / slow tests",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Même politique que l'en-tête du serveur (SPEC §6) ; frame-ancestors n'a d'effet qu'en en-tête.
+         Same policy as the server header; frame-ancestors only works as a header. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Gardien RGPD Local</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font: 18px/1.55 system-ui, sans-serif; padding: 32px">
+        Gardien RGPD Local a besoin de JavaScript pour s’afficher. / GDPR Guardian Local needs JavaScript.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

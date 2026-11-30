@@ -1,0 +1,160 @@
+Gardien RGPD Local {version}
+==============================
+
+English below.
+
+
+FRANÇAIS
+--------
+
+Ce que fait l’application
+  Gardien RGPD Local masque les données personnelles de vos documents
+  (noms, téléphones, adresses, numéros…) et repère les passages
+  sensibles par leur sens (santé, opinions, infractions…). Le masquage
+  et l’analyse se font sur cet ordinateur, sans Internet. Sans Claude,
+  l’application n’envoie aucun document.
+
+  Les identifiants sont remplacés par des balises comme [PERSONNE_1].
+  C’est une pseudonymisation, pas une anonymisation : des détails de
+  contexte peuvent encore permettre de reconnaître quelqu’un. Traitez
+  le résultat comme des données personnelles.
+
+Avec Claude
+  Si vous connectez Claude, les documents que vous lui confiez partent
+  chez Anthropic dans leur version protégée : identifiants masqués,
+  mais passages sensibles en clair tant que vous (ou Claude) ne les
+  avez pas masqués. Sans Claude, rien ne quitte cet ordinateur.
+
+Démarrer
+  1. Double-cliquez sur GardienRGPD.exe.
+  2. Si Windows affiche « Windows a protégé votre ordinateur » :
+     cliquez sur « Informations complémentaires », puis sur
+     « Exécuter quand même ». Ce message vient de ce que le programme
+     n’est pas signé numériquement.
+  3. Suivez les trois étapes du premier lancement.
+
+L’IA locale (une seule fois)
+  Pour repérer les passages sensibles, l’application fait tourner sur
+  cet ordinateur un modèle d’IA, Olala mini (OVHcloud). Il faut le
+  télécharger une fois : environ 6 Go. C’est le seul moment où
+  l’application se connecte à Internet, et seulement si vous le
+  demandez. Sans lui, le masquage des noms, numéros et adresses
+  fonctionne déjà.
+  Si un dossier « models » se trouve à côté de ce fichier (édition hors
+  ligne), le modèle est déjà là : rien à télécharger. Il est rangé hors
+  du dossier « donnees » : un autre compte Windows qui copie
+  l’application sans ce dossier (voir « À savoir ») emporte le modèle
+  avec la copie, sans second téléchargement.
+
+À savoir
+  - Gardez le dossier entier ensemble ; ne sortez pas un fichier seul.
+  - Évitez un emplacement dont le chemin contient des crochets [ ].
+  - GardienRGPD-mcp.exe sert à Claude : vous n’avez pas à l’ouvrir.
+    Il ne sert que si vous connectez Claude (Réglages, Claude).
+  - Vos documents sont rangés dans %LOCALAPPDATA%\GardienRGPD (édition
+    hors ligne : dans le dossier « donnees », ici), chiffrés avec votre
+    session Windows. Pour tout effacer : Réglages, Confidentialité,
+    « Tout effacer ».
+  - Édition hors ligne : sur un disque NTFS, le dossier « donnees »
+    n’est accessible qu’au compte Windows qui l’a créé. Un autre compte
+    voit ce message au démarrage, sans plantage : « Le dossier des
+    données de Gardien RGPD (« donnees », à côté de l’application)
+    appartient à un autre compte Windows. Ouvrez la session Windows qui
+    l’a créé, ou copiez l’application sans ce dossier pour repartir de
+    zéro. » Une clé FAT ou exFAT ne garde pas de droits d’accès : le
+    contenu et le titre des documents, ainsi que vos listes de mots
+    toujours ou jamais masqués, y restent chiffrés, mais pas les
+    réglages ni le registre des actions (qui ne contient aucun texte
+    des documents) ; Réglages, Confidentialité le signale.
+  - Un fichier sur un lecteur réseau ne s’ouvre pas par « Choisir un
+    document » : copiez-le d’abord sur cet ordinateur, ou glissez-le
+    dans la fenêtre.
+
+Besoin d’aide ?
+  Menu « Aide » de l’application. Ne joignez jamais un vrai document ni
+  une vraie donnée personnelle à un signalement public.
+
+Important
+  Outil expérimental : une première barrière, pas une certification.
+  L’évaluation du sens est indicative, faite par un modèle local qui
+  peut se tromper, dans un sens comme dans l’autre. Relisez le
+  résultat : vous restez responsable de son usage.
+
+Licence MIT. Composants tiers et leurs licences : THIRD_PARTY.md et le
+dossier « licenses ». Offert gratuitement par Flow Line Intégration.
+
+
+ENGLISH
+-------
+
+What the application does
+  GDPR Guardian Local masks the personal data in your documents (names,
+  phone numbers, addresses, numbers...) and flags passages that are
+  sensitive by their meaning (health, opinions, offences...). Masking
+  and analysis run on this computer, without the Internet. Without
+  Claude, the application sends no document.
+
+  Identifiers are replaced with placeholders such as [PERSONNE_1]. This
+  is pseudonymisation, not anonymisation: context details may still let
+  someone be recognised. Treat the output as personal data.
+
+With Claude
+  If you connect Claude, the documents you give it go to Anthropic in
+  their protected version: identifiers masked, but sensitive passages
+  in clear until you (or Claude) mask them. Without Claude, nothing
+  leaves this computer.
+
+Getting started
+  1. Double-click GardienRGPD.exe.
+  2. If Windows shows "Windows protected your PC": click "More info",
+     then "Run anyway". This message appears because the program is not
+     digitally signed.
+  3. Follow the three first-launch steps.
+
+The local AI (once)
+  To flag sensitive passages, the application runs an AI model on this
+  computer, Olala mini (OVHcloud). It must be downloaded once: about
+  6 GB. This is the only time the application connects to the
+  Internet, and only if you ask for it. Without it, masking names,
+  numbers and addresses already works.
+  If a "models" folder sits next to this file (offline edition), the
+  model is already there: nothing to download. It is stored outside the
+  "donnees" folder: another Windows account that copies the application
+  without that folder (see "Good to know") takes the model along with
+  the copy, with no second download.
+
+Good to know
+  - Keep the whole folder together; do not take a single file out.
+  - Avoid a location whose path contains square brackets [ ].
+  - GardienRGPD-mcp.exe is used by Claude: you do not need to open it.
+    It is only used if you connect Claude (Settings, Claude).
+  - Your documents are stored in %LOCALAPPDATA%\GardienRGPD (offline
+    edition: in the "donnees" folder, here), encrypted with your Windows
+    session. To erase everything: Settings, Privacy, "Erase everything".
+  - Offline edition: on an NTFS drive, the "donnees" folder is only
+    accessible to the Windows account that created it. Another account
+    sees this message at start, without a crash: "Gardien RGPD's data
+    folder ("donnees", next to the application) belongs to another
+    Windows account. Sign in to the Windows session that created it, or
+    copy the application without that folder to start afresh." A FAT or
+    exFAT key keeps no access rights: document contents and titles, and
+    your lists of words always or never masked, stay encrypted there,
+    but not the settings or the action journal (which holds no document
+    text); Settings, Privacy says so.
+  - A file on a network drive cannot be opened with "Choose a
+    document": copy it to this computer first, or drag it into the
+    window.
+
+Need help?
+  The application's "Help" menu. Never attach a real document or real
+  personal data to a public report.
+
+Important
+  Experimental tool: a first barrier, not a certification. The
+  meaning-based assessment is indicative, made by a local model that can
+  be wrong either way. Check the result: you remain responsible for how
+  you use it.
+
+MIT licence. Third-party components and their licences: THIRD_PARTY.md
+and the "licenses" folder. Offered free of charge by Flow Line
+Intégration.

@@ -1,0 +1,195 @@
+/* Base : remise à zéro, typographie, focus, accessibilité / base: reset, type, focus, accessibility. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+  height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--fs-body) / var(--lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  height: 100vh;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+table,
+pre {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+}
+h4 {
+  font-size: var(--fs-body);
+}
+p {
+  text-wrap: pretty;
+}
+b,
+strong {
+  font-weight: 600;
+}
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+}
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--field);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+img,
+svg {
+  display: block;
+  flex: none;
+}
+svg.inline {
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+[hidden] {
+  display: none !important;
+}
+::selection {
+  background: var(--ink);
+  color: var(--pane);
+}
+
+/* Focus clavier : 3 px orange, décalé de 2 px / keyboard focus: 3 px signal, 2 px offset */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--sig);
+  outline-offset: 2px;
+}
+
+/* Accessibilité / accessibility helpers */
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  left: -9999px;
+  top: var(--s3);
+  z-index: 100;
+  padding: var(--s3) var(--s4);
+  background: var(--ink);
+  color: var(--pane);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip:focus-visible {
+  left: var(--s3);
+}
+.nw {
+  white-space: nowrap;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+}
+.muted {
+  color: var(--mu);
+}
+.meta {
+  font-size: var(--fs-meta);
+  color: var(--mu);
+}
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--ink2);
+  max-width: 44em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barres de défilement discrètes / quiet scroll bars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--field) transparent;
+}
+
+/* Mouvement réduit : rien ne bouge / reduced motion: nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Contraste élevé de Windows / Windows high contrast */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

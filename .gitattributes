@@ -1,0 +1,38 @@
+# Fins de ligne et fichiers binaires du dépôt. Line endings and binary files of the repository.
+#
+# * text=auto eol=lf : chaque fichier texte est rangé et extrait en LF, quel que soit core.autocrlf (true par défaut
+#   avec Git pour Windows, exécuteurs windows-latest compris) ; des tests lisent des octets (packaging/LISEZMOI.txt,
+#   packaging/portable.txt, src/gardien/llm/olala_prompt_disabled.reference.txt). La construction écrit elle-même le
+#   CRLF des textes livrés (tools/build_helpers.py text).
+#   Every text file is stored and checked out with LF whatever core.autocrlf says (true by default with Git for
+#   Windows, windows-latest runners included); some tests read bytes. The build writes the CRLF of shipped texts itself.
+# eval/corpus_risque.jsonl -text : corpus de mesure gardé octet pour octet (ses fins de ligne CRLF comprises) ; son
+#   sha256 est publié dans benchmarks/ et vérifié par evaluate.check_publishable.
+#   Measurement corpus kept byte for byte (its CRLF line ends included); its sha256 is published in benchmarks/ and
+#   checked by evaluate.check_publishable.
+# *.bat, *.cmd eol=crlf : cmd.exe lit mal un script en LF (étiquettes, GOTO) ; aucun aujourd'hui.
+#   cmd.exe misreads an LF script (labels, GOTO); none today.
+# binary : jamais converti ni comparé comme du texte (roues vendues, images, icône, polices, modèle, extensions
+#   natives, exécutables, archives).
+#   Never converted nor diffed as text (vendored wheels, images, icon, fonts, model, native extensions, executables,
+#   archives).
+
+* text=auto eol=lf
+
+eval/corpus_risque.jsonl -text
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.whl binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.gguf binary
+*.pyd binary
+*.dll binary
+*.exe binary
+*.zip binary

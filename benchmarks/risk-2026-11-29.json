@@ -1,0 +1,620 @@
+{
+ "date": "2026-11-29",
+ "app_version": "1.0.0",
+ "kind": "modele",
+ "prompt_version": "risque-1.0",
+ "prompt_fingerprint": "5577c8d2de73a2e0",
+ "taxonomy_version": "1.0",
+ "analyzer": {
+  "model": "Olala-v1.0-mini-7A1B-q5_k_m.gguf",
+  "model_key": "olala-mini-q5",
+  "model_name": "Olala-v1.0-mini-7A1B",
+  "quant": "Q5_K_M",
+  "model_sha256": "ed353d2632c406be9ca2022b35e4c13049d6f8f7390b1c1bb61d6a7d6b971860",
+  "model_license": "Apache-2.0",
+  "prompt_version": "risque-1.0",
+  "taxonomy_version": "1.0",
+  "fork": "https://github.com/OVHai-LLM/llama.cpp",
+  "fork_commit": "55c22dca0c987f247c21b427c3b3a09e1a28187f"
+ },
+ "runtime": {
+  "threads": 8,
+  "parallel": 2,
+  "ctx": 16384,
+  "low_memory": false,
+  "self_test": {
+   "ok": true,
+   "template_match": true,
+   "first_diff": null,
+   "expected_chars": 1739,
+   "server_chars": 1739,
+   "turns_match": true,
+   "injection_safe": true,
+   "error": null
+  }
+ },
+ "machine": {
+  "os": "win32",
+  "python": "3.12.10",
+  "physical_cores": 16,
+  "logical_cores": 24,
+  "performance_cores": 8,
+  "ram_total_mb": 32472
+ },
+ "corpus_file": "corpus_risque.jsonl",
+ "corpus_sha256": "e2bcb59683ddd148e84a728ed566d22752e2126a5fdb5e3d88725c90cae2179c",
+ "run": {
+  "passages": 160,
+  "from_cache": 0,
+  "wall_s": 270.9,
+  "limit": null
+ },
+ "notice": {
+  "fr": "Évaluation indicative par un modèle local, sur un corpus fictif de passages courts écrits et annotés par un seul annotateur, l’assistant d’IA Claude, sans second annotateur : ces chiffres ne prédisent pas la performance sur de vrais documents. Première barrière, pas une certification ; vous restez responsable.",
+  "en": "Indicative evaluation of a local model on a fictitious corpus of short passages written and labelled by a single annotator, the Claude AI assistant, with no second annotator: these figures do not predict performance on real documents. A first barrier, not a certification; you remain responsible."
+ },
+ "per_category": {
+  "SANTE": {
+   "support": 17,
+   "level": "eleve",
+   "modele": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.5882,
+    "f1": 0.7407
+   },
+   "filet": {
+    "tp": 6,
+    "fp": 3,
+    "fn": 11,
+    "precision": 0.6667,
+    "recall": 0.3529,
+    "f1": 0.4615
+   },
+   "combine": {
+    "tp": 12,
+    "fp": 3,
+    "fn": 5,
+    "precision": 0.8,
+    "recall": 0.7059,
+    "f1": 0.75
+   }
+  },
+  "GENETIQUE": {
+   "support": 4,
+   "level": "eleve",
+   "modele": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714
+   },
+   "combine": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889
+   }
+  },
+  "BIOMETRIE": {
+   "support": 3,
+   "level": "eleve",
+   "modele": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571
+   }
+  },
+  "ORIGINE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.875,
+    "recall": 0.7778,
+    "f1": 0.8235
+   },
+   "filet": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.1111,
+    "f1": 0.2
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.875,
+    "recall": 0.7778,
+    "f1": 0.8235
+   }
+  },
+  "OPINION_POLITIQUE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6153
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.2222,
+    "f1": 0.3636
+   },
+   "combine": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6153
+   }
+  },
+  "RELIGION": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.8,
+    "recall": 0.4444,
+    "f1": 0.5714
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.75,
+    "recall": 0.3333,
+    "f1": 0.4615
+   },
+   "combine": {
+    "tp": 4,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.6667,
+    "recall": 0.4444,
+    "f1": 0.5333
+   }
+  },
+  "SYNDICAT": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.1111,
+    "f1": 0.2
+   },
+   "filet": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6153
+   },
+   "combine": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6153
+   }
+  },
+  "VIE_SEXUELLE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 7,
+    "fp": 7,
+    "fn": 2,
+    "precision": 0.5,
+    "recall": 0.7778,
+    "f1": 0.6087
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 7,
+    "fn": 2,
+    "precision": 0.5,
+    "recall": 0.7778,
+    "f1": 0.6087
+   }
+  },
+  "INFRACTION": {
+   "support": 10,
+   "level": "eleve",
+   "modele": {
+    "tp": 7,
+    "fp": 9,
+    "fn": 3,
+    "precision": 0.4375,
+    "recall": 0.7,
+    "f1": 0.5385
+   },
+   "filet": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 6,
+    "precision": 0.5714,
+    "recall": 0.4,
+    "f1": 0.4706
+   },
+   "combine": {
+    "tp": 8,
+    "fp": 12,
+    "fn": 2,
+    "precision": 0.4,
+    "recall": 0.8,
+    "f1": 0.5333
+   }
+  },
+  "FINANCES": {
+   "support": 10,
+   "level": "moyen",
+   "modele": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.8889,
+    "recall": 0.8,
+    "f1": 0.8421
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 7,
+    "precision": 0.75,
+    "recall": 0.3,
+    "f1": 0.4286
+   },
+   "combine": {
+    "tp": 8,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8
+   }
+  },
+  "SOCIAL": {
+   "support": 12,
+   "level": "moyen",
+   "modele": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 10,
+    "precision": 0.6667,
+    "recall": 0.1667,
+    "f1": 0.2667
+   },
+   "filet": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.7778,
+    "recall": 0.5833,
+    "f1": 0.6667
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 3,
+    "fn": 5,
+    "precision": 0.7,
+    "recall": 0.5833,
+    "f1": 0.6363
+   }
+  },
+  "MINEUR": {
+   "support": 13,
+   "level": "moyen",
+   "modele": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.875,
+    "recall": 0.5385,
+    "f1": 0.6667
+   },
+   "filet": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.875,
+    "recall": 0.5385,
+    "f1": 0.6667
+   },
+   "combine": {
+    "tp": 9,
+    "fp": 2,
+    "fn": 4,
+    "precision": 0.8182,
+    "recall": 0.6923,
+    "f1": 0.75
+   }
+  },
+  "EVALUATION_RH": {
+   "support": 13,
+   "level": "moyen",
+   "modele": {
+    "tp": 5,
+    "fp": 4,
+    "fn": 8,
+    "precision": 0.5556,
+    "recall": 0.3846,
+    "f1": 0.4545
+   },
+   "filet": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 8,
+    "precision": 0.625,
+    "recall": 0.3846,
+    "f1": 0.4762
+   },
+   "combine": {
+    "tp": 6,
+    "fp": 7,
+    "fn": 7,
+    "precision": 0.4615,
+    "recall": 0.4615,
+    "f1": 0.4615
+   }
+  },
+  "LOCALISATION": {
+   "support": 9,
+   "level": "faible",
+   "modele": {
+    "tp": 7,
+    "fp": 8,
+    "fn": 2,
+    "precision": 0.4667,
+    "recall": 0.7778,
+    "f1": 0.5834
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.4,
+    "recall": 0.2222,
+    "f1": 0.2857
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 11,
+    "fn": 2,
+    "precision": 0.3889,
+    "recall": 0.7778,
+    "f1": 0.5185
+   }
+  },
+  "RECOUPEMENT": {
+   "support": 9,
+   "level": "moyen",
+   "modele": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 8,
+    "precision": 0.5,
+    "recall": 0.1111,
+    "f1": 0.1818
+   },
+   "filet": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "combine": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 8,
+    "precision": 0.5,
+    "recall": 0.1111,
+    "f1": 0.1818
+   }
+  }
+ },
+ "overall": {
+  "modele": {
+   "micro": {
+    "tp": 77,
+    "fp": 34,
+    "fn": 68,
+    "precision": 0.6937,
+    "recall": 0.531,
+    "f1": 0.6015
+   },
+   "macro_f1": 0.6062,
+   "passage": {
+    "tp": 103,
+    "fp": 4,
+    "fn": 7,
+    "precision": 0.9626,
+    "recall": 0.9364,
+    "f1": 0.9493,
+    "tn": 46,
+    "accuracy": 0.9313,
+    "fp_rate_negatives": 0.08,
+    "exact_category_set": 0.6
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.5385,
+    "facile": 0.7692,
+    "moyen": 0.6562
+   }
+  },
+  "filet": {
+   "micro": {
+    "tp": 52,
+    "fp": 19,
+    "fn": 93,
+    "precision": 0.7324,
+    "recall": 0.3586,
+    "f1": 0.4815
+   },
+   "macro_f1": 0.5018,
+   "passage": {
+    "tp": 49,
+    "fp": 18,
+    "fn": 61,
+    "precision": 0.7313,
+    "recall": 0.4455,
+    "f1": 0.5537,
+    "tn": 32,
+    "accuracy": 0.5062,
+    "fp_rate_negatives": 0.36,
+    "exact_category_set": 0.4
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.0385,
+    "facile": 0.75,
+    "moyen": 0.25
+   }
+  },
+  "combine": {
+   "micro": {
+    "tp": 91,
+    "fp": 53,
+    "fn": 54,
+    "precision": 0.6319,
+    "recall": 0.6276,
+    "f1": 0.6297
+   },
+   "macro_f1": 0.6382,
+   "passage": {
+    "tp": 105,
+    "fp": 22,
+    "fn": 5,
+    "precision": 0.8268,
+    "recall": 0.9545,
+    "f1": 0.8861,
+    "tn": 28,
+    "accuracy": 0.8313,
+    "fp_rate_negatives": 0.44,
+    "exact_category_set": 0.525
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.5769,
+    "facile": 0.8654,
+    "moyen": 0.6875
+   }
+  }
+ },
+ "corpus": {
+  "passages": 160,
+  "positives": 110,
+  "negatives": 50
+ },
+ "excerpts": {
+  "model_findings": 116,
+  "verified": 114,
+  "verification_rate": 0.9828,
+  "methods": {
+   "exact": 109,
+   "fuzzy": 4,
+   "folded": 2
+  },
+  "true_category_with_verified_excerpt": 80,
+  "overlap_with_gold_rate": 0.8625,
+  "dropped_tag_only": 2
+ },
+ "latency_ms": {
+  "n": 160,
+  "mean": 1675,
+  "median": 1690,
+  "p95": 2530.0,
+  "max": 9546.0,
+  "prompt_tokens_per_s": 97.5,
+  "generated_tokens_per_s": 32.3,
+  "prompt_cache_share": 0.952
+ },
+ "failures": {},
+ "levels": {
+  "positifs": {
+   "eleve": 62,
+   "moyen": 26,
+   "faible": 17,
+   "aucun": 5
+  },
+  "negatifs": {
+   "aucun": 28,
+   "eleve": 2,
+   "faible": 19,
+   "moyen": 1
+  }
+ },
+ "recommended": {
+  "positifs": {
+   "mask_excerpts": 88,
+   "keep": 17,
+   "aucune": 5
+  },
+  "negatifs": {
+   "aucune": 28,
+   "mask_excerpts": 3,
+   "keep": 19
+  }
+ },
+ "preface": "> **Historique / history.** Mesure de l'invite `risque-1.0`, livrée jusqu'à son remplacement par `risque-1.1` le\n> même jour (mesure de `risque-1.1` : `risk-2026-11-29-risque-1.1.md`). `risque-1.0` avait été mise au point sur un\n> jeu séparé de 18 passages fictifs (pas sur ce corpus). Ce corpus a servi trois fois pour elle : un brouillon\n> (exemples écrits dans le bloc développeur, rappel 15 %, gardé dans\n> `risk-2026-11-29-brouillon-exemples-dans-le-bloc.md`), puis l'invite avec 2 requêtes simultanées (mêmes scores à\n> ±1 point, latence moyenne 3,5 s, 281 s au total), puis cette mesure avec 1 requête à la fois, réglage livré (271 s\n> au total). Une décision de forme a suivi la mesure du brouillon : les exemples sont passés du bloc développeur à de\n> vrais échanges ; `risque-1.1` garde cette forme. History: measurement of the `risque-1.0` prompt, shipped until\n> `risque-1.1` replaced it the same day. It was tuned on a separate 18-passage fictitious set; this corpus was used\n> three times for it (draft, 2 concurrent requests, then this single-request run). One design decision followed the\n> draft's measurement: the examples moved from the developer block to real turns, a form `risque-1.1` keeps."
+}

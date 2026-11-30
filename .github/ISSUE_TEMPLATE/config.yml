@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Faille de sécurité / Security vulnerability
+    url: https://github.com/FlowLineIntegration/GDPRGuardian/security/advisories/new
+    about: Signalement privé, jamais en issue publique / private report, never in a public issue.
+  - name: Moteur GDPRGuardian (premier niveau) / GDPRGuardian engine (first level)
+    url: https://github.com/FlowLineIntegration/GDPRGuardian/issues/new/choose
+    about: >-
+      Un identifiant mal masqué, quel que soit le canal, peut aussi se signaler au moteur lui-même / a mishandled
+      identifier, whatever the channel, can also be reported to the engine itself.

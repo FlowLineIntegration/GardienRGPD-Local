@@ -1,0 +1,52 @@
+name: Problème de performance / Performance problem
+description: Lenteur, délai dépassé, limite atteinte / slowness, timeout, limit reached.
+labels: ["performance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ne joignez jamais de document réel.** Décrivez-le (type, taille, nombre de pages) ou fournissez un fichier
+        fictif équivalent. **Never attach a real document**: describe it or provide an equivalent fictitious file.
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Où / Where
+      options:
+        - Application de bureau (Gardien RGPD Local) / desktop app
+        - Site / Website
+        - API REST
+        - MCP en ligne / online MCP
+        - MCP local / local MCP
+        - Bibliothèque Python / Python library
+    validations:
+      required: true
+  - type: input
+    id: document
+    attributes:
+      label: Document (type, taille, pages) / Document (kind, size, pages)
+      placeholder: "PDF, 8 Mo, 120 pages"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Constaté / Observed
+      description: >-
+        Temps mesuré, étape (lecture, masquage, analyse du sens), message d'erreur, heure approximative / measured
+        time, stage (reading, masking, meaning analysis), error message, approximate time.
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Ordinateur (processeur, mémoire, disque) / Computer (CPU, memory, disk)
+      description: >-
+        L'analyse du sens tourne sur le processeur : sa vitesse en dépend. Réglages > IA locale indique le mode
+        mémoire / the meaning analysis runs on the CPU, so its speed depends on it. Settings > Local AI shows the
+        memory mode.
+      placeholder: "Intel Core i5-1235U, 16 Go, SSD, mode économie de mémoire : auto"
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "Gardien RGPD Local 1.0.0"

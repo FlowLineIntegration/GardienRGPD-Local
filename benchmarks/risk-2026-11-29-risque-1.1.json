@@ -1,0 +1,621 @@
+{
+ "date": "2026-11-29",
+ "app_version": "1.0.0",
+ "kind": "modele",
+ "prompt_version": "risque-1.1",
+ "prompt_fingerprint": "27168e1e195c8c53",
+ "taxonomy_version": "1.0",
+ "analyzer": {
+  "model": "Olala-v1.0-mini-7A1B-q5_k_m.gguf",
+  "model_key": "olala-mini-q5",
+  "model_name": "Olala-v1.0-mini-7A1B",
+  "quant": "Q5_K_M",
+  "model_sha256": "ed353d2632c406be9ca2022b35e4c13049d6f8f7390b1c1bb61d6a7d6b971860",
+  "model_license": "Apache-2.0",
+  "prompt_version": "risque-1.1",
+  "taxonomy_version": "1.0",
+  "fork": "https://github.com/OVHai-LLM/llama.cpp",
+  "fork_commit": "55c22dca0c987f247c21b427c3b3a09e1a28187f"
+ },
+ "runtime": {
+  "threads": 8,
+  "parallel": 2,
+  "ctx": 16384,
+  "low_memory": false,
+  "self_test": {
+   "ok": true,
+   "template_match": true,
+   "first_diff": null,
+   "expected_chars": 1739,
+   "server_chars": 1739,
+   "turns_match": true,
+   "injection_safe": true,
+   "error": null
+  }
+ },
+ "machine": {
+  "os": "win32",
+  "python": "3.12.10",
+  "physical_cores": 16,
+  "logical_cores": 24,
+  "performance_cores": 8,
+  "ram_total_mb": 32472
+ },
+ "corpus_file": "corpus_risque.jsonl",
+ "corpus_sha256": "e2bcb59683ddd148e84a728ed566d22752e2126a5fdb5e3d88725c90cae2179c",
+ "run": {
+  "passages": 160,
+  "from_cache": 0,
+  "wall_s": 319.2,
+  "limit": null
+ },
+ "notice": {
+  "fr": "Évaluation indicative par un modèle local, sur un corpus fictif de passages courts écrits et annotés par un seul annotateur, l’assistant d’IA Claude, sans second annotateur : ces chiffres ne prédisent pas la performance sur de vrais documents. Première barrière, pas une certification ; vous restez responsable.",
+  "en": "Indicative evaluation of a local model on a fictitious corpus of short passages written and labelled by a single annotator, the Claude AI assistant, with no second annotator: these figures do not predict performance on real documents. A first barrier, not a certification; you remain responsible."
+ },
+ "per_category": {
+  "SANTE": {
+   "support": 17,
+   "level": "eleve",
+   "modele": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.6471,
+    "f1": 0.7857
+   },
+   "filet": {
+    "tp": 6,
+    "fp": 3,
+    "fn": 11,
+    "precision": 0.6667,
+    "recall": 0.3529,
+    "f1": 0.4615
+   },
+   "combine": {
+    "tp": 12,
+    "fp": 3,
+    "fn": 5,
+    "precision": 0.8,
+    "recall": 0.7059,
+    "f1": 0.75
+   }
+  },
+  "GENETIQUE": {
+   "support": 4,
+   "level": "eleve",
+   "modele": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.8571
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.6667,
+    "recall": 0.5,
+    "f1": 0.5714
+   },
+   "combine": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889
+   }
+  },
+  "BIOMETRIE": {
+   "support": 3,
+   "level": "eleve",
+   "modele": {
+    "tp": 3,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 3,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6667
+   }
+  },
+  "ORIGINE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 8,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.7273,
+    "recall": 0.8889,
+    "f1": 0.8
+   },
+   "filet": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.1111,
+    "f1": 0.2
+   },
+   "combine": {
+    "tp": 8,
+    "fp": 3,
+    "fn": 1,
+    "precision": 0.7273,
+    "recall": 0.8889,
+    "f1": 0.8
+   }
+  },
+  "OPINION_POLITIQUE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8889,
+    "recall": 0.8889,
+    "f1": 0.8889
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 7,
+    "precision": 1.0,
+    "recall": 0.2222,
+    "f1": 0.3636
+   },
+   "combine": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8889,
+    "recall": 0.8889,
+    "f1": 0.8889
+   }
+  },
+  "RELIGION": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.5556,
+    "f1": 0.7143
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.75,
+    "recall": 0.3333,
+    "f1": 0.4615
+   },
+   "combine": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.8571,
+    "recall": 0.6667,
+    "f1": 0.75
+   }
+  },
+  "SYNDICAT": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 5,
+    "precision": 0.5714,
+    "recall": 0.4444,
+    "f1": 0.5
+   },
+   "filet": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.4444,
+    "f1": 0.6153
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 3,
+    "fn": 2,
+    "precision": 0.7,
+    "recall": 0.7778,
+    "f1": 0.7369
+   }
+  },
+  "VIE_SEXUELLE": {
+   "support": 9,
+   "level": "eleve",
+   "modele": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.75,
+    "recall": 0.6667,
+    "f1": 0.7059
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.3333,
+    "f1": 0.5
+   },
+   "combine": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 3,
+    "precision": 0.75,
+    "recall": 0.6667,
+    "f1": 0.7059
+   }
+  },
+  "INFRACTION": {
+   "support": 10,
+   "level": "eleve",
+   "modele": {
+    "tp": 7,
+    "fp": 9,
+    "fn": 3,
+    "precision": 0.4375,
+    "recall": 0.7,
+    "f1": 0.5385
+   },
+   "filet": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 6,
+    "precision": 0.5714,
+    "recall": 0.4,
+    "f1": 0.4706
+   },
+   "combine": {
+    "tp": 8,
+    "fp": 12,
+    "fn": 2,
+    "precision": 0.4,
+    "recall": 0.8,
+    "f1": 0.5333
+   }
+  },
+  "FINANCES": {
+   "support": 10,
+   "level": "moyen",
+   "modele": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 4,
+    "precision": 0.75,
+    "recall": 0.6,
+    "f1": 0.6667
+   },
+   "filet": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 7,
+    "precision": 0.75,
+    "recall": 0.3,
+    "f1": 0.4286
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 3,
+    "fn": 3,
+    "precision": 0.7,
+    "recall": 0.7,
+    "f1": 0.7
+   }
+  },
+  "SOCIAL": {
+   "support": 12,
+   "level": "moyen",
+   "modele": {
+    "tp": 7,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.5833,
+    "recall": 0.5833,
+    "f1": 0.5833
+   },
+   "filet": {
+    "tp": 7,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.7778,
+    "recall": 0.5833,
+    "f1": 0.6667
+   },
+   "combine": {
+    "tp": 9,
+    "fp": 7,
+    "fn": 3,
+    "precision": 0.5625,
+    "recall": 0.75,
+    "f1": 0.6429
+   }
+  },
+  "MINEUR": {
+   "support": 13,
+   "level": "moyen",
+   "modele": {
+    "tp": 9,
+    "fp": 3,
+    "fn": 4,
+    "precision": 0.75,
+    "recall": 0.6923,
+    "f1": 0.72
+   },
+   "filet": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 6,
+    "precision": 0.875,
+    "recall": 0.5385,
+    "f1": 0.6667
+   },
+   "combine": {
+    "tp": 10,
+    "fp": 4,
+    "fn": 3,
+    "precision": 0.7143,
+    "recall": 0.7692,
+    "f1": 0.7407
+   }
+  },
+  "EVALUATION_RH": {
+   "support": 13,
+   "level": "moyen",
+   "modele": {
+    "tp": 4,
+    "fp": 3,
+    "fn": 9,
+    "precision": 0.5714,
+    "recall": 0.3077,
+    "f1": 0.4
+   },
+   "filet": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 8,
+    "precision": 0.625,
+    "recall": 0.3846,
+    "f1": 0.4762
+   },
+   "combine": {
+    "tp": 7,
+    "fp": 6,
+    "fn": 6,
+    "precision": 0.5385,
+    "recall": 0.5385,
+    "f1": 0.5385
+   }
+  },
+  "LOCALISATION": {
+   "support": 9,
+   "level": "faible",
+   "modele": {
+    "tp": 5,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.5556,
+    "recall": 0.5556,
+    "f1": 0.5556
+   },
+   "filet": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.4,
+    "recall": 0.2222,
+    "f1": 0.2857
+   },
+   "combine": {
+    "tp": 6,
+    "fp": 7,
+    "fn": 3,
+    "precision": 0.4615,
+    "recall": 0.6667,
+    "f1": 0.5454
+   }
+  },
+  "RECOUPEMENT": {
+   "support": 9,
+   "level": "moyen",
+   "modele": {
+    "tp": 3,
+    "fp": 9,
+    "fn": 6,
+    "precision": 0.25,
+    "recall": 0.3333,
+    "f1": 0.2857
+   },
+   "filet": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null
+   },
+   "combine": {
+    "tp": 3,
+    "fp": 9,
+    "fn": 6,
+    "precision": 0.25,
+    "recall": 0.3333,
+    "f1": 0.2857
+   }
+  }
+ },
+ "overall": {
+  "modele": {
+   "micro": {
+    "tp": 89,
+    "fp": 46,
+    "fn": 56,
+    "precision": 0.6593,
+    "recall": 0.6138,
+    "f1": 0.6357
+   },
+   "macro_f1": 0.6501,
+   "passage": {
+    "tp": 106,
+    "fp": 4,
+    "fn": 4,
+    "precision": 0.9636,
+    "recall": 0.9636,
+    "f1": 0.9636,
+    "tn": 46,
+    "accuracy": 0.95,
+    "fp_rate_negatives": 0.08,
+    "exact_category_set": 0.6188
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.5385,
+    "facile": 0.7885,
+    "moyen": 0.8125
+   }
+  },
+  "filet": {
+   "micro": {
+    "tp": 52,
+    "fp": 19,
+    "fn": 93,
+    "precision": 0.7324,
+    "recall": 0.3586,
+    "f1": 0.4815
+   },
+   "macro_f1": 0.5018,
+   "passage": {
+    "tp": 49,
+    "fp": 18,
+    "fn": 61,
+    "precision": 0.7313,
+    "recall": 0.4455,
+    "f1": 0.5537,
+    "tn": 32,
+    "accuracy": 0.5062,
+    "fp_rate_negatives": 0.36,
+    "exact_category_set": 0.4
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.0385,
+    "facile": 0.75,
+    "moyen": 0.25
+   }
+  },
+  "combine": {
+   "micro": {
+    "tp": 104,
+    "fp": 65,
+    "fn": 41,
+    "precision": 0.6154,
+    "recall": 0.7172,
+    "f1": 0.6624
+   },
+   "macro_f1": 0.6783,
+   "passage": {
+    "tp": 108,
+    "fp": 22,
+    "fn": 2,
+    "precision": 0.8308,
+    "recall": 0.9818,
+    "f1": 0.9,
+    "tn": 28,
+    "accuracy": 0.85,
+    "fp_rate_negatives": 0.44,
+    "exact_category_set": 0.525
+   },
+   "recall_by_difficulty": {
+    "difficile": 0.5769,
+    "facile": 0.9615,
+    "moyen": 0.8125
+   }
+  }
+ },
+ "corpus": {
+  "passages": 160,
+  "positives": 110,
+  "negatives": 50
+ },
+ "excerpts": {
+  "model_findings": 150,
+  "verified": 149,
+  "verification_rate": 0.9933,
+  "methods": {
+   "exact": 142,
+   "folded": 4,
+   "fuzzy": 4
+  },
+  "true_category_with_verified_excerpt": 103,
+  "overlap_with_gold_rate": 0.7379,
+  "dropped_tag_only": 2
+ },
+ "latency_ms": {
+  "n": 160,
+  "from_cache_excluded": 0,
+  "mean": 1966,
+  "median": 1826,
+  "p95": 3554.0,
+  "max": 16025.0,
+  "prompt_tokens_per_s": 84.5,
+  "generated_tokens_per_s": 32.3,
+  "prompt_cache_share": 0.964
+ },
+ "failures": {},
+ "levels": {
+  "positifs": {
+   "eleve": 71,
+   "moyen": 30,
+   "aucun": 2,
+   "faible": 7
+  },
+  "negatifs": {
+   "aucun": 28,
+   "faible": 18,
+   "eleve": 1,
+   "moyen": 3
+  }
+ },
+ "recommended": {
+  "positifs": {
+   "mask_excerpts": 101,
+   "aucune": 2,
+   "keep": 7
+  },
+  "negatifs": {
+   "aucune": 28,
+   "keep": 18,
+   "mask_excerpts": 4
+  }
+ },
+ "preface": "> **Méthode / method.** L'invite livrée, `risque-1.1`, a été réglée uniquement sur le jeu de mise au point\n> (`eval/mise_au_point.jsonl`, 96 passages fictifs écrits à part) ; ce corpus ne l'a vue qu'une fois, pour cette\n> mesure, sans retouche ensuite. Comparaison avec `risque-1.0` (même corpus, même modèle, `risk-2026-11-29.md`) :\n> F1 par passage du modèle seul 95 % → 96 %, F1 par catégorie micro 60 % → 64 % et macro 61 % → 65 %. Sur le jeu de\n> mise au point, le gain était plus grand (micro 57 % → 71 %) : une part du réglage ne se transpose pas, et c'est\n> la mesure de ce corpus-ci qui compte. La latence médiane monte de 8 % (1,69 s → 1,83 s), comme sur le jeu de mise\n> au point mesuré sur une machine au repos (1,80 s → 1,95 s) : les réponses sont plus longues (la raison précède\n> la catégorie). Environ une minute de cette exécution a coïncidé avec d'autres travaux sur la\n> machine : la latence peut en être un peu surestimée ; les scores, eux, ne dépendent pas du temps de calcul\n> (température 0, une requête à la fois). The shipped prompt, `risque-1.1`, was tuned only on the separate tuning set;\n> this corpus saw it once, for this run, with no change afterwards. Versus `risque-1.0` (same corpus and model):\n> model-only passage F1 95% → 96%, category micro F1 60% → 64%, macro 61% → 65%. The gain on the tuning set was\n> larger (micro 57% → 71%): part of the tuning does not carry over, and this corpus is the figure to trust. Median\n> latency rises by 8% (1.69 s → 1.83 s), as on the tuning set measured on an idle machine (1.80 s → 1.95 s): answers\n> are longer (the reason comes before the category). About one\n> minute of this run overlapped other work on the machine, so latency may be slightly overstated; scores do not\n> depend on timing (temperature 0, one request at a time)."
+}

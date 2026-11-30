@@ -1,0 +1,217 @@
+/* Jetons de l'identité Gardien RGPD (famille de gardienrgpd.fr, plus calme et plus grande) / design tokens.
+   Encre, papier, gris ; un seul orange « signal » (balises, focus, logo) ; filets fins ; coins presque carrés.
+   Ink, paper, grey; one orange signal (placeholders, focus, logo); hairlines; near-square corners.
+   Contrastes mesurés (brand.md) : --mu 8.13:1 et --field 4.53:1 sur blanc ; risques texte ≥ 7:1 sur leur fond.
+   Toutes les tailles sont en rem : le réglage « taille du texte » change la racine (18 / 20 / 22 px).
+   All sizes are in rem: the text size setting changes the root (18 / 20 / 22 px). */
+
+@font-face {
+  font-family: "GR Sans";
+  src: url("/fonts/gr-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GR Mono";
+  src: url("/fonts/gr-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GR Sans Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 94%;
+  ascent-override: 108.3%;
+  descent-override: 32.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "GR Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600;
+  size-adjust: 94%;
+  ascent-override: 108.3%;
+  descent-override: 32.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "GR Mono Fallback";
+  src: local("Consolas"), local("Menlo");
+  size-adjust: 109.1%;
+  ascent-override: 93.3%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+  /* Surfaces et encres / surfaces and inks */
+  --bg: #f3f4f6;
+  --pane: #fff;
+  --well: #fbfbfc;
+  --ink: #0e1116;
+  --ink2: #3c434c;
+  --mu: #4a5059;
+  --line: #dde0e5;
+  --field: #6f7782;
+  --sig: #c23c00;
+  --tint: #fff0e6;
+  --on-sig: #fff;
+  --err: #b3261e;
+  --err-bg: #fdeceb;
+  --scrim: rgb(14 17 22 / 0.42);
+  --hover: #f6f7f8;
+  /* Risques : -tx texte, -bg fond, -so plein (barre, jauge) / risks: text, background, solid */
+  --r0-tx: #1b5e20;
+  --r0-bg: #e8f5e9;
+  --r0-so: #2e7d32;
+  --r1-tx: #0b4f8a;
+  --r1-bg: #e6f0fa;
+  --r1-so: #1565c0;
+  --r2-tx: #7a4100;
+  --r2-bg: #fcefc2;
+  --r2-so: #9a5a00;
+  --r3-tx: #9b1c14;
+  --r3-bg: #fdeceb;
+  --r3-so: #b3261e;
+
+  /* Typographie / typography */
+  --sans: "GR Sans", "GR Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "GR Mono", "GR Mono Fallback", ui-monospace, Consolas, Menlo, monospace;
+  --fs-meta: 0.889rem; /* 16 px : jamais moins / never smaller */
+  --fs-body: 1rem; /* 18 px */
+  --fs-lead: 1.111rem; /* 20 px */
+  --fs-h3: 1.111rem; /* 20 px */
+  --fs-h2: 1.333rem; /* 24 px */
+  --fs-h1: 1.778rem; /* 32 px */
+  --fs-mono: 0.944em; /* 17 px dans un texte de 18 px / in 18 px text */
+  --lh: 1.55;
+
+  /* Espacements / spacing (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 px) */
+  --s1: 0.222rem;
+  --s2: 0.444rem;
+  --s3: 0.667rem;
+  --s4: 0.889rem;
+  --s5: 1.333rem;
+  --s6: 1.778rem;
+  --s7: 2.667rem;
+  --s8: 3.556rem;
+
+  /* Formes / shapes */
+  --radius: 2px;
+  --bar: 6px; /* barre de risque / risk bar */
+  --target: 2.667rem; /* 48 px : boutons / buttons */
+  --target-min: 2.444rem; /* 44 px : autres cibles / other targets */
+  --sidebar-w: 15rem;
+
+  /* Mouvement / motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --t-fast: 150ms;
+  --t-gauge: 900ms;
+}
+
+/* Taille du texte / text size: everything scales from the root */
+:root {
+  font-size: 18px;
+}
+:root[data-size="large"] {
+  font-size: 20px;
+}
+:root[data-size="xlarge"] {
+  font-size: 22px;
+}
+
+/* Sombre : suit Windows, sauf choix « Clair » / dark: follows Windows unless "Light" is chosen */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0d10;
+    --pane: #121519;
+    --well: #0e1115;
+    --ink: #e9ecef;
+    --ink2: #b7bec7;
+    --mu: #a9b1bb;
+    --line: #272c33;
+    --field: #7c8591;
+    --sig: #ff8a4d;
+    --tint: #3a1d0d;
+    --on-sig: #0b0d10;
+    --err: #ff8a80;
+    --err-bg: #3d1412;
+    --scrim: rgb(0 0 0 / 0.6);
+    --hover: #171b20;
+    --r0-tx: #9fdca6;
+    --r0-bg: #12301a;
+    --r0-so: #5cbf6a;
+    --r1-tx: #a9cdf5;
+    --r1-bg: #0f2740;
+    --r1-so: #5aa2e8;
+    --r2-tx: #f6c56b;
+    --r2-bg: #3a2a07;
+    --r2-so: #e0a030;
+    --r3-tx: #ffb3ab;
+    --r3-bg: #3d1412;
+    --r3-so: #ff8a80;
+  }
+}
+/* Choix « Sombre » explicite / explicit "Dark" choice (same values) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --pane: #121519;
+  --well: #0e1115;
+  --ink: #e9ecef;
+  --ink2: #b7bec7;
+  --mu: #a9b1bb;
+  --line: #272c33;
+  --field: #7c8591;
+  --sig: #ff8a4d;
+  --tint: #3a1d0d;
+  --on-sig: #0b0d10;
+  --err: #ff8a80;
+  --err-bg: #3d1412;
+  --scrim: rgb(0 0 0 / 0.6);
+  --hover: #171b20;
+  --r0-tx: #9fdca6;
+  --r0-bg: #12301a;
+  --r0-so: #5cbf6a;
+  --r1-tx: #a9cdf5;
+  --r1-bg: #0f2740;
+  --r1-so: #5aa2e8;
+  --r2-tx: #f6c56b;
+  --r2-bg: #3a2a07;
+  --r2-so: #e0a030;
+  --r3-tx: #ffb3ab;
+  --r3-bg: #3d1412;
+  --r3-so: #ff8a80;
+}
+
+/* Niveau de risque d'un élément / risk level of an element: sets --r-* for its children */
+.risk-aucun {
+  --r-tx: var(--r0-tx);
+  --r-bg: var(--r0-bg);
+  --r-so: var(--r0-so);
+}
+.risk-faible {
+  --r-tx: var(--r1-tx);
+  --r-bg: var(--r1-bg);
+  --r-so: var(--r1-so);
+}
+.risk-moyen {
+  --r-tx: var(--r2-tx);
+  --r-bg: var(--r2-bg);
+  --r-so: var(--r2-so);
+}
+.risk-eleve {
+  --r-tx: var(--r3-tx);
+  --r-bg: var(--r3-bg);
+  --r-so: var(--r3-so);
+}
+.risk-none {
+  --r-tx: var(--ink2);
+  --r-bg: var(--well);
+  --r-so: var(--line);
+}

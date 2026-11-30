@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Construction / build
+.build/
+.build-*.log
+build/
+dist/
+runtime/llama/
+frontend/node_modules/
+frontend/dist/
+src/gardien/web/
+
+# Modèles (6 Go) : jamais dans le dépôt / models (6 GB): never in the repository
+*.gguf
+*.gguf.part
+models/
+
+# Données locales / local data
+.gardien-home/
+*.sqlite
+*.sqlite-journal
+
+# Poste / workstation
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

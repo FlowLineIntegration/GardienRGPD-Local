@@ -1,0 +1,61 @@
+name: Identifiant ou passage mal traité / Mishandled identifier or passage
+description: >-
+  Un identifiant non masqué, un texte masqué à tort, ou un passage sensible mal évalué par l'IA locale / an identifier
+  left visible, text masked wrongly, or a sensitive passage misjudged by the local AI.
+labels: ["détection"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⚠ Données fictives uniquement / Fictitious data only
+        Une issue est **publique et permanente**. N'y mettez **jamais** un nom, un numéro, une adresse ou un document
+        réels. Reproduisez le cas avec des valeurs inventées de même forme (par exemple un IBAN de test). Pour un
+        passage sensible (santé, opinions, infraction…), inventez une situation équivalente.
+        An issue is **public and permanent**. **Never** put a real name, number, address or document here.
+        Reproduce the case with invented values of the same shape. For a sensitive passage (health, opinions,
+        offence…), invent an equivalent situation.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Cas / Case
+      options:
+        - Identifiant resté visible / identifier left visible
+        - Texte masqué à tort / text masked by mistake
+        - Balises incohérentes / inconsistent placeholders
+        - Passage sensible non signalé (IA locale) / sensitive passage not flagged (local AI)
+        - Passage signalé à tort (IA locale) / passage flagged by mistake (local AI)
+    validations:
+      required: true
+  - type: input
+    id: type
+    attributes:
+      label: Type d'identifiant ou catégorie / Identifier type or category
+      placeholder: "nom, IBAN, NIR, téléphone, adresse… ou SANTE, INFRACTION…"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Exemple FICTIF en entrée / FICTITIOUS input example
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sortie obtenue / Output obtained
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: options
+    attributes:
+      label: Options (mode, pays, modèle) / Options (mode, countries, model)
+      placeholder: "mode=fort, countries=FR, modèle Olala mini 5 bits"
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirmation
+      options:
+        - label: Mon exemple ne contient aucune donnée personnelle réelle / my example contains no real personal data.
+          required: true

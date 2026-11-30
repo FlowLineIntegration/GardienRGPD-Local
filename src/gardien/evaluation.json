@@ -1,0 +1,16 @@
+{
+ "date": "2026-11-29",
+ "prompt_version": "risque-1.1",
+ "corpus_passages": 160,
+ "passage": {
+  "precision": 0.9636,
+  "recall": 0.9636,
+  "f1": 0.9636,
+  "fp_rate_negatives": 0.08
+ },
+ "category": {
+  "micro_f1": 0.6357,
+  "macro_f1": 0.6501
+ },
+ "negatives_mask_recommended_rate": 0.08
+}
