@@ -38,6 +38,38 @@ def _aces(sddl: str) -> list[list[str]]:
     return [ace.split(";") for ace in ACE_RE.findall(sddl.split("D:", 1)[1])]
 
 
+def _sid(text: str) -> str:
+    """SID complet d'une entrée SDDL : Windows abrège les comptes connus (« SY », et « LA » pour l'administrateur
+    intégré, le compte des runners GitHub). Full SID of an SDDL trustee: Windows abbreviates well-known accounts ("SY",
+    and "LA" for the built-in administrator, the account of GitHub's runners)."""
+    import ctypes
+    from ctypes import wintypes
+
+    adv = ctypes.WinDLL("advapi32", use_last_error=True)
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    adv.ConvertStringSidToSidW.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(ctypes.c_void_p)]
+    adv.ConvertStringSidToSidW.restype = wintypes.BOOL
+    adv.ConvertSidToStringSidW.argtypes = [ctypes.c_void_p, ctypes.POINTER(wintypes.LPWSTR)]
+    adv.ConvertSidToStringSidW.restype = wintypes.BOOL
+    k32.LocalFree.argtypes = [ctypes.c_void_p]
+    k32.LocalFree.restype = ctypes.c_void_p
+    psid = ctypes.c_void_p()
+    assert adv.ConvertStringSidToSidW(text, ctypes.byref(psid)), text
+    try:
+        out = wintypes.LPWSTR()
+        assert adv.ConvertSidToStringSidW(psid, ctypes.byref(out)), text
+        try:
+            return str(out.value)
+        finally:
+            k32.LocalFree(ctypes.cast(out, ctypes.c_void_p))
+    finally:
+        k32.LocalFree(psid)
+
+
+def _trustees(aces: list[list[str]]) -> list[str]:
+    return sorted(_sid(a[5]) for a in aces)
+
+
 # --- DACL du dossier des données / data folder DACL ----------------------------------------------------------------
 
 @windows_only
@@ -49,17 +81,20 @@ def test_data_dir_is_created_with_a_protected_dacl(fresh_home: Path) -> None:
     assert sddl is not None and sddl.startswith("D:P"), sddl  # P : héritage du parent coupé / inheritance removed
     aces = _aces(sddl)
     # Exactement l'utilisateur et SYSTEM, contrôle total, hérité par fichiers et dossiers / exactly user + SYSTEM.
-    assert sorted(a[5] for a in aces) == sorted([sid, "SY"]), sddl
+    expected = sorted([sid, "S-1-5-18"])
+    assert _trustees(aces) == expected, sddl
     for ace in aces:
         assert ace[0] == "A" and set(ace[1]) >= set("OICI") and "ID" not in ace[1] and ace[2] in ("FA", "0x1f01ff")
     # Un sous-dossier créé ensuite n'hérite que de ces deux entrées / a later subfolder inherits only these two.
     child = config.models_dir()
     child_aces = _aces(config.folder_dacl(child) or "D:")
-    assert sorted(a[5] for a in child_aces) == sorted([sid, "SY"]) and all("ID" in a[1] for a in child_aces)
+    assert _trustees(child_aces) == expected and all("ID" in a[1] for a in child_aces)
     # Et un fichier aussi / and a file too.
     note = fresh_home / "settings.json"
     note.write_text("{}", encoding="utf-8")
-    assert sorted(a[5] for a in _aces(config.folder_dacl(note) or "D:")) == sorted([sid, "SY"])
+    assert _trustees(_aces(config.folder_dacl(note) or "D:")) == expected
+    # Les abréviations de Windows se lisent bien / Windows aliases resolve (built-in administrator: RID 500).
+    assert _sid("SY") == "S-1-5-18" and _sid("LA").startswith("S-1-5-21-") and _sid("LA").endswith("-500")
 
 
 @windows_only
